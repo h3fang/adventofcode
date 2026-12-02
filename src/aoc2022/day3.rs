@@ -27,7 +27,7 @@ fn part1(rucksacks: &[&[u8]]) -> u32 {
 
 fn part2(rucksacks: &[&[u8]]) -> u32 {
     rucksacks
-        .chunks_exact(3)
+        .as_chunks::<3>().0.iter()
         .map(|g| {
             let h = hash(g[0]) & hash(g[1]) & hash(g[2]);
             h.trailing_zeros()

@@ -5,14 +5,17 @@ const LAYER_SIZE: usize = WIDTH * HEIGHT;
 fn part1(image: &str) -> usize {
     let img = image.as_bytes();
     let zeros = img
-        .chunks_exact(LAYER_SIZE)
+        .as_chunks::<LAYER_SIZE>()
+        .0
+        .iter()
         .enumerate()
         .map(|(i, layer)| (i, layer.iter().filter(|p| **p == b'0').count()))
         .min_by_key(|e| e.1)
         .expect("smaller than one layer");
     let ones = img
-        .chunks_exact(LAYER_SIZE)
-        .nth(zeros.0)
+        .as_chunks::<LAYER_SIZE>()
+        .0
+        .get(zeros.0)
         .unwrap()
         .iter()
         .filter(|b| **b == b'1')
@@ -22,7 +25,7 @@ fn part1(image: &str) -> usize {
 
 fn part2(image: &str) {
     let img = image.as_bytes();
-    let layers = img.chunks_exact(LAYER_SIZE).collect::<Vec<_>>();
+    let layers = img.as_chunks::<LAYER_SIZE>().0.iter().collect::<Vec<_>>();
     let mut rendered = [b' '; LAYER_SIZE];
     for i in 0..HEIGHT {
         for j in 0..WIDTH {

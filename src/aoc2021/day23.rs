@@ -275,10 +275,10 @@ fn parse<const D: usize>(data: &str) -> Grid<D> {
         grid.rooms[3][1] = 1;
         grid.rooms[3][2] = 3;
     }
-    for i in 0..4 {
+    for (i, room) in grid.rooms.iter_mut().enumerate() {
         let x = 1 + 2 * (i + 1);
         for (j, y) in [(0, 2), (D - 1, 3)] {
-            grid.rooms[i][j] = match cells[y][x] {
+            room[j] = match cells[y][x] {
                 'A' => 1,
                 'B' => 2,
                 'C' => 3,
