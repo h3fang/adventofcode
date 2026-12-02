@@ -5,7 +5,7 @@ members = ["aoc-proc"]
 name = "adventofcode"
 version = "0.6.0"
 edition = "2024"
-default-run = "2025"
+default-run = "2026"
 
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
@@ -40,6 +40,10 @@ path = "src/aoc2024/main.rs"
 [[bin]]
 name = "2025"
 path = "src/aoc2025/main.rs"
+
+[[bin]]
+name = "2026"
+path = "src/aoc2026/main.rs"
 
 [dependencies]
 aoc-proc = { path = "aoc-proc" }
